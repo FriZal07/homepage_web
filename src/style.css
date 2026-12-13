@@ -30,7 +30,6 @@ body,
     align-items: center;
 }
 
-
 .top_container {
     flex: 0 0 auto;
 
@@ -72,10 +71,11 @@ body,
         opacity: 1;
 
         transform: none;
-        width: 100%;
+        width: 101%;
         height: 100px;
         top: 0;
         left: 0;
+        right: 0;
         margin-top: -5px;
         margin-left: 0;
 
@@ -88,10 +88,11 @@ body,
         opacity: 1;
 
         transform: none;
-        width: 100%;
+        width: 101%;
         height: 100px;
         top: 0;
         left: 0;
+        right: 0;
         margin-top: -5px;
         margin-left: 0;
 
@@ -104,10 +105,11 @@ body,
         opacity: 1;
 
         transform: none;
-        width: 100%;
+        width: 101%;
         height: 100px;
         top: 0;
         left: 0;
+        right: 0;
         margin-top: -5px;
         margin-left: 0;
     
@@ -115,18 +117,23 @@ body,
     }
 }
 
+.topBoxContainer_enable {
+    flex: 0 1 95px;
+    transition: flex 0s 0.5s allow-discrete;
+}
+
 .middle_container {
     flex: 1;
+    width: 100%;
 
     display: flex;
-    flex-direction: row;
+    flex-direction: column;
     justify-content: center;
-    align-items: center;
 
     .middle_box_container{
             
         display: flex;
-        flex-direction: row;
+        flex-direction: column;
         justify-content: center;
         align-items: center;
     
@@ -140,9 +147,106 @@ body,
         }
     }
 
-    .middle_box_container_disable{
+    .middle_box_container_disable {
         display: none;
         opacity: 0;
+    }
+
+    .middle_container_about_me, .middle_container_my_work, .middle_container_contact_me {
+        display: flex;
+        flex: 0 0 0;
+        opacity: 0;
+        overflow: hidden;
+        visibility: hidden;
+    }
+
+    .middle_container_about_me_enable, .middle_container_my_work_enable,.middle_container_contact_me_enable  {
+        flex: 1;
+        opacity: 1;
+        visibility: visible;
+        transition: flex 0s 0.5s allow-discrete, visibility 0s 0.5s, opacity 1s ease 0.5s;
+        background-color: rgba(210, 220, 247, 0.5);
+
+        display: flex;
+        flex-direction: column;
+    }
+
+    .middle_container_about_me{
+        background-color: rgba(210, 220, 247, 0.5);
+        display: block;
+        min-height: 0;
+        overflow-y: auto;
+
+        .about_me_blog{
+            flex: 0 0 auto;
+            height: auto;
+            overflow: visible;
+
+            margin-top: 125px;
+            margin-bottom: 125px;
+            margin-left:30px;
+            margin-right: 30px;
+            background-color: rgba(183, 201, 252, 0.5);
+
+            font-weight:500;
+            font-family: inherit;
+            font-size: 1.5rem;
+            padding: 15px;
+
+            .about_me_picture_container {
+                    box-sizing: border-box;
+                    width: 100%;
+                    height: 250px;
+                    margin: 0 auto;
+                    margin-bottom: 15px;
+                    background-color: antiquewhite;
+                }
+            
+            .about_me_picture_container img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                object-position: top;
+                /* Change to 'top' if it's a portrait and cuts off your head */
+                display: block;
+                /* Removes the tiny gap under inline images */
+            }
+
+            @media (min-width:500px) {
+                .about_me_picture_container {
+                    float: left;
+                    overflow: visible;
+                    width: clamp(250px, 50vw, 500px);
+                    height: clamp(300px, 25vh, 400px);
+                    margin-bottom: 15px;
+                    margin-top: -30px;
+                    /* Pulls it up outside the top border */
+                    margin-left: -30px;
+                    /* Pulls it left outside the left border */
+                    margin-right: 15px;
+                    /* Space between pic and text on the right */
+                    margin-bottom: 10px;
+                    /* Space between pic and text underneath */
+                    background-color: antiquewhite;
+                    overflow-y: auto;
+                }
+            }
+        }
+
+        @media (min-width:1100px) {
+            .about_me_blog {
+                font-size: 2rem;
+            }
+        }
+
+    }
+
+    .middle_container_my_work_enable {
+        background-color: rgba(238, 235, 255, 0.5);
+    }
+
+    .middle_container_contact_me_enable {
+        background-color: rgba(250, 224, 247, 0.5);
     }
 
 
